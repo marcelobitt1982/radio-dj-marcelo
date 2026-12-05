@@ -6,29 +6,32 @@
   <title>Rádio DJ Marcelo</title>
   <style>
     :root {
-      --bg-color: #0b192c;      
+      --bg-color: #000000;      
       --primary: #ffffff;       
       --secondary: #6cb4ee;     
       --primary-glow: rgba(255, 255, 255, 0.8); 
       --secondary-glow: rgba(108, 180, 238, 0.5);
-      --border-color: rgba(255, 255, 255, 0.25);
+      --border-color: rgba(255, 255, 255, 0.16);
+      --glass-bg: rgba(28, 28, 30, 0.45);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.25);
       --text: #f8f9fa;
-      --text-muted: #c5d9ed;
+      --text-muted: #a1a1a6;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg-color);
-      /* IMAGEM DE FUNDO GEOMÉTRICA */
-      background-image: url('fundo-azul.jpg');
-      background-size: cover;
-      background-position: center;
+      background-color: #000000;
+      /* Luzes sutis no fundo preto para destacar o efeito de vidro do iPhone */
+      background-image: 
+        radial-gradient(circle at 15% 25%, rgba(108, 180, 238, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(108, 180, 238, 0.1) 0%, transparent 50%);
       background-attachment: fixed;
       color: var(--text);
       display: flex;
@@ -76,18 +79,20 @@
       display: block;
     }
 
-    /* BARRA DO PLAYER FIXO NO TOPO - FUNDO TUDO PRETO */
+    /* BARRA DO PLAYER FIXO NO TOPO - EFEITO VIDRO ESCURO iOS */
     .player-bar {
       position: sticky;
       top: 0;
-      background: #000000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(10, 10, 12, 0.72);
+      backdrop-filter: blur(25px) saturate(180%);
+      -webkit-backdrop-filter: blur(25px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 0.5rem 0.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.85);
       z-index: 100;
       width: 100%;
     }
@@ -105,11 +110,11 @@
       position: relative;
       width: 260px;
       height: 145px;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #000000;
-      border: none; /* Borda removida */
-      box-shadow: none; /* Sombra removida para ficar integrado */
+      border: none;
+      box-shadow: none;
       flex-shrink: 0;
     }
 
@@ -123,14 +128,16 @@
     .vu-meter-tower {
       width: 16px;
       height: 145px;
-      background: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
       padding: 2px;
       display: flex;
       flex-direction: column-reverse;
       gap: 2px;
-      box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.9);
       flex-shrink: 0;
     }
 
@@ -163,6 +170,7 @@
       box-shadow: 0 0 8px #1e90ff;
     }
 
+    /* SUB-BAR COM EFEITO VIDRO iOS */
     .player-sub-bar {
       display: flex;
       align-items: center;
@@ -170,11 +178,15 @@
       width: 100%;
       max-width: 600px;
       margin-top: 0.5rem;
-      padding: 0.5rem 0.9rem;
-      background: #000000;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      padding: 0.55rem 0.95rem;
+      background: rgba(28, 28, 30, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
       gap: 10px;
     }
 
@@ -232,7 +244,7 @@
       font-weight: bold;
       font-size: 0.75rem;
       padding: 0.5rem 1rem;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -294,29 +306,34 @@
       position: relative;
     }
 
+    /* CAMPO DE BUSCA VIDRO iPHONE */
     .search-input {
       width: 100%;
-      padding: 0.7rem 1rem;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background-color: rgba(15, 32, 55, 0.35);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 1.1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: rgba(28, 28, 30, 0.55);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       color: var(--text);
       outline: none;
       font-size: 0.9rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
       transition: all 0.3s ease;
     }
 
     .search-input::placeholder {
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.5);
     }
 
     .search-input:focus {
-      border-color: rgba(255, 255, 255, 0.6);
-      background-color: rgba(15, 32, 55, 0.5);
-      box-shadow: 0 0 20px var(--primary-glow);
+      border-color: rgba(255, 255, 255, 0.5);
+      background-color: rgba(44, 44, 46, 0.65);
+      box-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
 
     .category-filter {
@@ -326,27 +343,32 @@
       padding-bottom: 5px;
     }
 
+    /* BOTÕES DE CATEGORIA VIDRO iPHONE */
     .cat-btn {
-      background: rgba(15, 32, 55, 0.35);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(28, 28, 30, 0.55);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text);
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
+      padding: 0.5rem 1.05rem;
+      border-radius: 14px;
       font-size: 0.8rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.25s ease;
+      box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
     }
 
     .cat-btn.active, .cat-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.22);
       color: #fff;
       font-weight: bold;
-      border-color: rgba(255, 255, 255, 0.6);
-      box-shadow: 0 0 15px var(--primary-glow);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 
+        0 0 18px rgba(255, 255, 255, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
     main {
@@ -356,15 +378,18 @@
       width: 100%;
     }
 
+    /* CARTÕES DAS SEÇÕES COM VIDRO FOSCO ESTILO iOS (CONTROL CENTER) */
     .country-section {
       margin-bottom: 2rem;
-      background: rgba(15, 32, 55, 0.2);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 1rem 0.6rem;
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      background: rgba(24, 24, 26, 0.52);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 1.1rem 0.7rem;
+      box-shadow: 
+        0 12px 40px 0 rgba(0, 0, 0, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
     }
 
     .country-header {
@@ -372,8 +397,8 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 1rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--primary);
       text-shadow: 0 0 10px var(--primary-glow);
       text-transform: uppercase;
@@ -406,7 +431,7 @@
       z-index: 10;
       cursor: pointer;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.4);
+      color: rgba(255, 255, 255, 0.35);
       transition: color 0.2s, transform 0.2s;
     }
 
@@ -430,12 +455,13 @@
       position: relative;
       margin-bottom: 0.3rem;
       padding: 4px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(108,180,238,0.2) 50%, rgba(255,255,255,0.4) 100%);
-      backdrop-filter: blur(5px);
+      background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.4) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       box-shadow: 
-        0 8px 20px rgba(0, 0, 0, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.65),
         inset 0 2px 3px rgba(255, 255, 255, 0.8),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.4);
+        inset 0 -3px 5px rgba(0, 0, 0, 0.5);
       transition: transform 0.15s ease, box-shadow 0.2s ease;
       display: flex;
       align-items: center;
@@ -447,9 +473,9 @@
       position: absolute;
       top: 3px; left: 3px; right: 3px; bottom: 3px;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(8, 23, 40, 0.8) 0%, rgba(15, 32, 55, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(18, 18, 20, 0.85) 0%, rgba(10, 10, 12, 0.95) 100%);
       z-index: 1;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
     }
 
     .realistic-btn img {
@@ -469,7 +495,7 @@
       width: 70%;
       height: 35%;
       border-radius: 50px 50px 0 0;
-      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 100%);
       z-index: 3;
       pointer-events: none;
     }
@@ -510,6 +536,33 @@
       overflow: hidden;
       margin: 0;
       max-width: 95px;
+    }
+
+    .text {
+      font-size: 2rem;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 2px #aaa;
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      margin-top: 0.8rem;
+    }
+
+    .text:hover {
+      background: linear-gradient(90deg, #ff0055, #fff700, #00ffcc, #f05);
+      background-size: 300% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-stroke: 3px transparent;
+      animation: animate 4s linear infinite;
+    }
+
+    @keyframes animate {
+      to {
+        background-position: 300% 0;
+      }
     }
 
     .radio-item.active h3 {
@@ -610,6 +663,8 @@
     </div>
   </div>
 
+  <div class="text">PROCURE SUA RADIO</div>
+
   <div class="controls-wrapper">
     <div class="search-box-container">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 Procure o estilo da sua música..." oninput="handleSearchDebounce()">
@@ -628,7 +683,6 @@
   <audio id="audioPlayer"></audio>
 
   <main id="mainContainer"></main>
-
   <script>
     function fecharIntro() {
       const intro = document.getElementById('intro-screen');
