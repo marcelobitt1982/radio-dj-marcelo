@@ -651,6 +651,7 @@
       <button class="cat-btn" onclick="filterCategory('Brasil', this)">Brasil</button>
       <button class="cat-btn" onclick="filterCategory('Espanha', this)">Espanha</button>
       <button class="cat-btn" onclick="filterCategory('França', this)">França</button>
+      <button class="cat-btn" onclick="filterCategory('MUNDO', this)">🌍 Rádios do Mundo</button>
     </div>
   </div>
 
@@ -687,7 +688,6 @@
       { id: 11, name: "FLASH DISCO DANCE", streamUrl: "https://stm1.srvif.com:21764/stream?1789923017551", localImage: "fdd.png", countryName: "Brasil" },
       { id: 12, name: "RADIO GALICIA", streamUrl: "https://srv6022.dns-lcinternet.com:8059/live", localImage: "galicia.png", countryName: "Espanha" },
       { id: 13, name: "BLUE MARLIN IBIZA", streamUrl: "https://ibizasonica.streaming-pro.com:8001/bluemarlin", localImage: "blue.png", countryName: "Espanha" },
-      { id: 14, name: "los 40", streamUrl: "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSICAAC.aac", localImage: "los40.png", countryName: "Espanha" },
       { id: 15, name: "IBIZA GLOBAL", streamUrl: "https://listenssl.ibizaglobalradio.com:8024/stream", localImage: "ibiza.png", countryName: "Espanha" },
       { id: 16, name: "MUSIQUE CLASSIQUE", streamUrl: "https://icecast.radiofrance.fr/francemusique-hifi.aac", localImage: "classique.png", countryName: "França" },
       { id: 17, name: "RADIO LATINA", streamUrl: "https://start-latina.ice.infomaniak.ch/start-latina-high.mp3", localImage: "rlatina.png", countryName: "França" },
@@ -706,16 +706,10 @@
       { id: 30, name: "nostalgie", streamUrl: "https://streaming.nrjaudio.fm/oug7girb92oc?origine=touteslesradios", localImage: "nostalgie.png", countryName: "França" },
       { id: 31, name: "DJ CENTRAL", streamUrl: "https://streaming.inweb.com.br/centraldj", localImage: "djcentral.png", countryName: "djs" },
       { id: 32, name: "Bossa Nova", streamUrl: "https://radio2.vip-radios.fm:18009/stream-128kmp3-BossaNovaBrazil", localImage: "bossa.png", countryName: "Brasil" },
-      { id: 33, name: "RADIO MIX", streamUrl: "https://live.mixbels.com.br/mixrj.mp3", localImage: "mix.png", countryName: "Brasil" },
-      { id: 34, name: "LOS 40 URBAN", streamUrl: "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_URBANAAC.aac", localImage: "los40urban.png", countryName: "Espanha" },
-      { id: 35, name: "SKYROCK KLASSIKS", streamUrl: "https://icecast.skyrock.net/s/klassiks_aac_96k", localImage: "skyrockklassiks.png", countryName: "França" },
+      { id: 34, name: "LOS 40 URBAN", streamUrl: "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_URBANAAC.aac", localImage: "los40urban.jpg", countryName: "Espanha" },
+      { id: 35, name: "SKYROCK KLASSIKS", streamUrl: "https://icecast.skyrock.net/s/klassiks_aac_96k", localImage: "skyrockklassiks.jpg", countryName: "França" },
       { id: 36, name: "Frisky Radio", streamUrl: "https://stream.frisky.friskyradio.com/mp3_low", localImage: "friskyradio.jpeg", countryName: "djs" },
       { id: 37, name: "wide awake", streamUrl: "https://stream-15.aiir.com/hoy4lohjjgiuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJob3k0bG9oampnaXV2IiwiaG9zdCI6InN0cmVhbS0xNS5haWlyLmNvbSIsInJ0dGwiOjUsImp0aSI6ImNXRU95R1dHUmc2NllfdnROVVZYQ3ciLCJpYXQiOjE3OTY0OTEzMDcsImV4cCI6MTc5NjQ5MTM2N30.tQGAElNNQWWlqHwwasW8Iy9KcfCumPuADGUa38-wvc8", localImage: "wide.jpg", countryName: "djs" },
-      
-
-
-
-
       
     ];
 
@@ -740,6 +734,7 @@
     const totalLeds = 15;
     let vuInterval = null;
     let selectedCategory = 'ALL';
+    const mainCategories = ['djs', 'brasil', 'espanha', 'frança'];
 
     function buildVuMeters() {
       const colors = [
@@ -912,6 +907,16 @@
         return;
       }
 
+      if (selectedCategory === 'MUNDO') {
+        const worldRadios = searchFiltered.filter(r => !mainCategories.includes(r.countryName.toLowerCase()));
+        if (worldRadios.length === 0) {
+          mainContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">Nenhuma rádio do mundo encontrada.</p>`;
+          return;
+        }
+        renderCategorySection('🌍 RÁDIOS DO MUNDO', worldRadios);
+        return;
+      }
+
       if (selectedCategory !== 'ALL') {
         const categoryRadios = searchFiltered.filter(r => r.countryName.toLowerCase() === selectedCategory.toLowerCase());
         if (categoryRadios.length === 0) {
@@ -936,13 +941,13 @@
       const brasilRadios = searchFiltered.filter(r => r.countryName.toLowerCase() === 'brasil');
       const espanhaRadios = searchFiltered.filter(r => r.countryName.toLowerCase() === 'espanha');
       const françaRadios = searchFiltered.filter(r => r.countryName.toLowerCase() === 'frança');
-      const outrasRadios = searchFiltered.filter(r => !['djs', 'brasil', 'espanha', 'frança'].includes(r.countryName.toLowerCase()));
+      const mundoRadios = searchFiltered.filter(r => !mainCategories.includes(r.countryName.toLowerCase()));
 
       renderCategorySection('🎧 DJS', djsRadios);
       renderCategorySection('🇧🇷 BRASIL', brasilRadios);
       renderCategorySection('🇪🇸 ESPANHA', espanhaRadios);
       renderCategorySection('🇫🇷 FRANÇA', françaRadios);
-      renderCategorySection('🌍 OUTRAS RÁDIOS', outrasRadios);
+      renderCategorySection('🌍 RÁDIOS DO MUNDO', mundoRadios);
     }
 
     function filterCategory(cat, btn) {
